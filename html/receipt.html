@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Cocina Filipina | Receipts</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-page="receipt">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html" aria-label="La Cocina Filipina Home">
+        <img class="brand-logo" src="../public/logo.png" alt="La Cocina Filipina" />
+        <span>La Cocina Filipina</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="receipt.html" data-require-login-link>Receipts</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="muted" data-user-greeting>Guest</span>
+        <a class="btn" href="cart.html" aria-label="Cart">
+          Cart
+          <span class="badge" data-cart-badge style="display:none">0</span>
+        </a>
+        <button class="btn btn-primary" type="button" data-open-login>Login</button>
+        <button class="btn btn-danger" type="button" data-logout style="display:none">Logout</button>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <div class="container">
+        <h1>Order History</h1>
+        <p>All your past orders are saved locally for this account.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="steps" aria-label="Checkout steps">
+          <div class="step"><span class="n">1</span><strong>Cart</strong></div>
+          <div class="step"><span class="n">2</span><strong>Checkout</strong></div>
+          <div class="step" aria-current="step"><span class="n">3</span><strong>Receipt</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="receiptSummary" style="margin-bottom:14px"></div>
+        <div id="receiptList" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">© <span id="year"></span> La Cocina Filipina</div>
+        <div class="muted">Built with HTML, CSS &amp; Vanilla JS</div>
+      </div>
+      <div class="footer-devs">
+        <strong>Made by:</strong>
+        <span>Ian A. Francisco</span>
+        <span>Jayzen Gestupa</span>
+        <span>James Plaze</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="loginTitle">Login</strong>
+        <button class="btn" type="button" data-close-login aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm" class="form" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" inputmode="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" placeholder="Your password" required />
+          </div>
+          <button class="btn btn-primary" type="submit">Login</button>
+          <a class="btn btn-link" href="register.html">No account? Register</a>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/script.js"></script>
+  <script>
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
